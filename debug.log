@@ -1,0 +1,290 @@
+INFO 2026-05-07 19:30:10,254 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 19:34:44,001 autoreload /home/ls/user/som/papapa/permissions/models.py changed, reloading.
+INFO 2026-05-07 19:34:44,605 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 19:34:48,011 autoreload /home/ls/user/som/papapa/users/models.py changed, reloading.
+INFO 2026-05-07 19:34:48,628 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 19:38:54,711 autoreload /home/ls/user/som/papapa/config/settings.py changed, reloading.
+INFO 2026-05-07 19:38:55,310 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 19:39:34,893 autoreload /home/ls/user/som/papapa/config/settings.py changed, reloading.
+INFO 2026-05-07 19:39:35,422 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 19:41:18,839 autoreload /home/ls/user/som/papapa/users/apps.py changed, reloading.
+INFO 2026-05-07 19:41:19,596 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 19:47:21,021 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 19:47:44,138 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 19:47:56,186 autoreload Watching for file changes with StatReloader
+WARNING 2026-05-07 19:49:27,212 log Not Found: /
+WARNING 2026-05-07 19:49:27,213 basehttp "POST / HTTP/1.1" 404 2310
+WARNING 2026-05-07 19:50:33,616 log Not Found: /api/auth
+WARNING 2026-05-07 19:50:33,617 basehttp "POST /api/auth HTTP/1.1" 404 2352
+ERROR 2026-05-07 19:51:37,856 log Internal Server Error: /api/auth/register/
+Traceback (most recent call last):
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/sqlite3/base.py", line 360, in execute
+    return super().execute(query, params)
+sqlite3.OperationalError: no such table: users_user
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "/home/ls/user/som/papapa/authentication/views.py", line 9, in post
+    if serializer.is_valid():
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/serializers.py", line 513, in to_internal_value
+    validated_value = field.run_validation(primitive_value)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/fields.py", line 757, in run_validation
+    return super().run_validation(data)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/fields.py", line 539, in run_validation
+    self.run_validators(value)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/fields.py", line 551, in run_validators
+    validator(value, self)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/validators.py", line 86, in __call__
+    if qs_exists(queryset):
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/validators.py", line 23, in qs_exists
+    return queryset.exists()
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/models/query.py", line 1298, in exists
+    return self.query.has_results(using=self.db)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/models/sql/query.py", line 676, in has_results
+    return compiler.has_results()
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/models/sql/compiler.py", line 1591, in has_results
+    return bool(self.execute_sql(SINGLE))
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/models/sql/compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/sqlite3/base.py", line 360, in execute
+    return super().execute(query, params)
+django.db.utils.OperationalError: no such table: users_user
+ERROR 2026-05-07 19:51:37,862 basehttp "POST /api/auth/register/ HTTP/1.1" 500 189847
+INFO 2026-05-07 19:51:56,445 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-07 19:51:57,203 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 19:52:32,004 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 19:52:45,711 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-07 19:52:46,361 autoreload Watching for file changes with StatReloader
+ERROR 2026-05-07 19:52:51,582 log Internal Server Error: /api/auth/register/
+Traceback (most recent call last):
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/sqlite3/base.py", line 360, in execute
+    return super().execute(query, params)
+sqlite3.OperationalError: no such table: users_user
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "/home/ls/user/som/papapa/authentication/views.py", line 9, in post
+    if serializer.is_valid():
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/serializers.py", line 513, in to_internal_value
+    validated_value = field.run_validation(primitive_value)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/fields.py", line 757, in run_validation
+    return super().run_validation(data)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/fields.py", line 539, in run_validation
+    self.run_validators(value)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/fields.py", line 551, in run_validators
+    validator(value, self)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/validators.py", line 86, in __call__
+    if qs_exists(queryset):
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/validators.py", line 23, in qs_exists
+    return queryset.exists()
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/models/query.py", line 1298, in exists
+    return self.query.has_results(using=self.db)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/models/sql/query.py", line 676, in has_results
+    return compiler.has_results()
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/models/sql/compiler.py", line 1591, in has_results
+    return bool(self.execute_sql(SINGLE))
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/models/sql/compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/sqlite3/base.py", line 360, in execute
+    return super().execute(query, params)
+django.db.utils.OperationalError: no such table: users_user
+ERROR 2026-05-07 19:52:51,588 basehttp "POST /api/auth/register/ HTTP/1.1" 500 189847
+INFO 2026-05-07 19:54:29,100 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 19:54:44,899 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-07 19:54:45,551 autoreload Watching for file changes with StatReloader
+ERROR 2026-05-07 19:54:47,414 log Internal Server Error: /api/auth/register/
+Traceback (most recent call last):
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/sqlite3/base.py", line 360, in execute
+    return super().execute(query, params)
+sqlite3.OperationalError: no such table: users_user
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "/home/ls/user/som/papapa/authentication/views.py", line 9, in post
+    if serializer.is_valid():
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/serializers.py", line 513, in to_internal_value
+    validated_value = field.run_validation(primitive_value)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/fields.py", line 757, in run_validation
+    return super().run_validation(data)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/fields.py", line 539, in run_validation
+    self.run_validators(value)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/fields.py", line 551, in run_validators
+    validator(value, self)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/validators.py", line 86, in __call__
+    if qs_exists(queryset):
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/rest_framework/validators.py", line 23, in qs_exists
+    return queryset.exists()
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/models/query.py", line 1298, in exists
+    return self.query.has_results(using=self.db)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/models/sql/query.py", line 676, in has_results
+    return compiler.has_results()
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/models/sql/compiler.py", line 1591, in has_results
+    return bool(self.execute_sql(SINGLE))
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/models/sql/compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "/home/ls/user/som/papapa/venv/lib/python3.10/site-packages/django/db/backends/sqlite3/base.py", line 360, in execute
+    return super().execute(query, params)
+django.db.utils.OperationalError: no such table: users_user
+ERROR 2026-05-07 19:54:47,419 basehttp "POST /api/auth/register/ HTTP/1.1" 500 189905
+INFO 2026-05-07 19:58:55,855 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 19:59:14,317 basehttp "POST /api/auth/register/ HTTP/1.1" 201 51
+INFO 2026-05-07 20:00:32,184 autoreload /home/ls/user/som/papapa/authentication/serializers.py changed, reloading.
+INFO 2026-05-07 20:00:32,866 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:00:59,937 autoreload /home/ls/user/som/papapa/authentication/views.py changed, reloading.
+INFO 2026-05-07 20:01:00,570 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:01:21,516 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-07 20:01:22,162 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:01:59,215 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-07 20:01:59,846 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:02:23,724 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-07 20:02:24,351 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:02:52,649 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-07 20:02:53,238 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:03:06,395 basehttp "POST /api/auth/login/ HTTP/1.1" 200 156
+INFO 2026-05-07 20:04:08,854 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-07 20:04:09,480 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:04:18,029 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-07 20:04:18,663 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:04:35,540 autoreload /home/ls/user/som/papapa/config/settings.py changed, reloading.
+INFO 2026-05-07 20:04:36,129 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:06:11,289 autoreload /home/ls/user/som/papapa/config/settings.py changed, reloading.
+INFO 2026-05-07 20:06:11,941 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:07:43,969 autoreload /home/ls/user/som/papapa/config/settings.py changed, reloading.
+INFO 2026-05-07 20:07:44,615 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:08:30,107 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-07 20:08:30,715 autoreload Watching for file changes with StatReloader
+WARNING 2026-05-07 20:08:54,874 log Unauthorized: /api/business/secret/
+WARNING 2026-05-07 20:08:54,875 basehttp "GET /api/business/secret/ HTTP/1.1" 401 28
+WARNING 2026-05-07 20:09:40,952 log Unauthorized: /api/business/secret/
+WARNING 2026-05-07 20:09:40,953 basehttp "GET /api/business/secret/ HTTP/1.1" 401 28
+INFO 2026-05-07 20:10:20,605 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-07 20:10:21,287 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:10:52,664 autoreload /home/ls/user/som/papapa/config/settings.py changed, reloading.
+INFO 2026-05-07 20:10:53,350 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:10:56,772 autoreload /home/ls/user/som/papapa/config/settings.py changed, reloading.
+INFO 2026-05-07 20:10:57,390 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:10:58,265 basehttp "GET /api/business/secret/ HTTP/1.1" 200 84
+INFO 2026-05-07 20:11:50,187 autoreload /home/ls/user/som/papapa/users/models.py changed, reloading.
+INFO 2026-05-07 20:11:50,884 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:13:15,158 autoreload /home/ls/user/som/papapa/business/views.py changed, reloading.
+INFO 2026-05-07 20:13:15,779 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:16:55,767 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:17:42,080 autoreload /home/ls/user/som/papapa/business/urls.py changed, reloading.
+INFO 2026-05-07 20:17:42,755 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:17:48,232 autoreload /home/ls/user/som/papapa/business/urls.py changed, reloading.
+INFO 2026-05-07 20:17:48,852 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:18:30,618 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-07 20:18:31,210 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:18:39,551 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-07 20:18:40,251 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:18:46,739 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-07 20:18:47,363 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:20:34,737 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-07 20:20:35,383 autoreload Watching for file changes with StatReloader
+INFO 2026-05-07 20:21:04,404 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-07 20:21:05,102 autoreload Watching for file changes with StatReloader
