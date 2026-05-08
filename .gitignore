@@ -63,4 +63,6 @@ __pypackages__/
 dmypy.json
 
 .vscode/
+*.log
 
+runs

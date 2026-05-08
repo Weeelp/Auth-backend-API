@@ -288,3 +288,64 @@ INFO 2026-05-07 20:20:34,737 autoreload /home/ls/user/som/papapa/config/urls.py 
 INFO 2026-05-07 20:20:35,383 autoreload Watching for file changes with StatReloader
 INFO 2026-05-07 20:21:04,404 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
 INFO 2026-05-07 20:21:05,102 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 12:56:44,877 autoreload Watching for file changes with StatReloader
+WARNING 2026-05-08 13:00:25,009 log Method Not Allowed: /api/auth/register/
+WARNING 2026-05-08 13:00:25,009 basehttp "POST /api/auth/register/ HTTP/1.1" 405 55
+WARNING 2026-05-08 13:00:25,845 log Bad Request: /api/auth/login/
+WARNING 2026-05-08 13:00:25,846 basehttp "POST /api/auth/login/ HTTP/1.1" 400 67
+INFO 2026-05-08 13:02:11,026 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-08 13:02:11,654 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:03:18,247 autoreload /home/ls/user/som/papapa/authentication/views.py changed, reloading.
+INFO 2026-05-08 13:03:18,928 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:03:26,555 basehttp "POST /api/auth/register/ HTTP/1.1" 201 51
+INFO 2026-05-08 13:03:27,441 basehttp "POST /api/auth/login/ HTTP/1.1" 200 156
+WARNING 2026-05-08 13:03:27,447 log Unauthorized: /api/business/secret/
+WARNING 2026-05-08 13:03:27,447 basehttp "GET /api/business/secret/ HTTP/1.1" 401 28
+INFO 2026-05-08 13:03:27,456 basehttp "GET /api/business/secret/ HTTP/1.1" 200 86
+WARNING 2026-05-08 13:03:27,466 log Forbidden: /api/business/goods/
+WARNING 2026-05-08 13:03:27,466 basehttp "DELETE /api/business/goods/ HTTP/1.1" 403 46
+INFO 2026-05-08 13:10:14,879 autoreload /home/ls/user/som/papapa/users/admin.py changed, reloading.
+INFO 2026-05-08 13:10:15,564 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:10:19,140 autoreload /home/ls/user/som/papapa/config/urls.py changed, reloading.
+INFO 2026-05-08 13:10:19,889 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:10:32,729 autoreload /home/ls/user/som/papapa/config/settings.py changed, reloading.
+INFO 2026-05-08 13:10:33,323 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:17:45,898 autoreload /home/ls/user/som/papapa/config/settings.py changed, reloading.
+INFO 2026-05-08 13:17:46,471 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:18:26,334 autoreload /home/ls/user/som/papapa/users/admin.py changed, reloading.
+INFO 2026-05-08 13:18:27,009 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:18:57,348 autoreload /home/ls/user/som/papapa/users/admin.py changed, reloading.
+INFO 2026-05-08 13:18:58,164 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:19:20,543 autoreload /home/ls/user/som/papapa/permissions/services.py changed, reloading.
+INFO 2026-05-08 13:19:21,253 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:19:47,613 autoreload /home/ls/user/som/papapa/permissions/services.py changed, reloading.
+INFO 2026-05-08 13:19:48,245 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:22:59,861 autoreload /home/ls/user/som/papapa/permissions/admin.py changed, reloading.
+INFO 2026-05-08 13:23:00,557 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:23:02,132 autoreload /home/ls/user/som/papapa/permissions/admin.py changed, reloading.
+INFO 2026-05-08 13:23:02,782 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:26:57,684 autoreload /home/ls/user/som/papapa/authentication/jwt_services.py changed, reloading.
+INFO 2026-05-08 13:26:58,324 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:29:36,106 autoreload /home/ls/user/som/papapa/config/settings.py changed, reloading.
+INFO 2026-05-08 13:33:27,354 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:33:41,271 autoreload /home/ls/user/som/papapa/users/serializers.py changed, reloading.
+INFO 2026-05-08 13:33:41,945 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:38:11,917 basehttp "POST /api/auth/register/ HTTP/1.1" 201 51
+INFO 2026-05-08 13:38:12,792 basehttp "POST /api/auth/login/ HTTP/1.1" 200 156
+WARNING 2026-05-08 13:38:12,797 log Unauthorized: /api/business/secret/
+WARNING 2026-05-08 13:38:12,798 basehttp "GET /api/business/secret/ HTTP/1.1" 401 28
+INFO 2026-05-08 13:38:12,807 basehttp "GET /api/business/secret/ HTTP/1.1" 200 91
+WARNING 2026-05-08 13:38:12,817 log Forbidden: /api/business/goods/
+WARNING 2026-05-08 13:38:12,818 basehttp "DELETE /api/business/goods/ HTTP/1.1" 403 46
+INFO 2026-05-08 13:40:13,981 autoreload /home/ls/user/som/papapa/users/admin.py changed, reloading.
+INFO 2026-05-08 13:40:14,677 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:49:24,259 autoreload /home/ls/user/som/papapa/users/admin.py changed, reloading.
+INFO 2026-05-08 13:49:24,976 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:51:59,363 autoreload Watching for file changes with StatReloader
+INFO 2026-05-08 13:52:07,542 basehttp "POST /api/auth/register/ HTTP/1.1" 201 51
+INFO 2026-05-08 13:52:08,416 basehttp "POST /api/auth/login/ HTTP/1.1" 200 156
+WARNING 2026-05-08 13:52:08,421 log Unauthorized: /api/business/secret/
+WARNING 2026-05-08 13:52:08,422 basehttp "GET /api/business/secret/ HTTP/1.1" 401 28
+INFO 2026-05-08 13:52:08,432 basehttp "GET /api/business/secret/ HTTP/1.1" 200 91
+WARNING 2026-05-08 13:52:08,445 log Forbidden: /api/business/goods/
+WARNING 2026-05-08 13:52:08,446 basehttp "DELETE /api/business/goods/ HTTP/1.1" 403 46

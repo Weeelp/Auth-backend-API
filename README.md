@@ -1,99 +1,38 @@
-# Auth-backend-API
-auth_system/
-│
-├── manage.py
-├── requirements.txt
-├── README.md
-├── .env
-├── .env.example
-├── .gitignore
-│
-├── config/
-│   │
-│   ├── __init__.py
-│   ├── settings.py
-│   ├── urls.py
-│   ├── asgi.py
-│   └── wsgi.py
-│
-├── common/
-│   │
-│   ├── __init__.py
-│   ├── constants.py
-│   ├── exceptions.py
-│   ├── responses.py
-│   ├── permissions.py
-│   ├── pagination.py
-│   ├── validators.py
-│   └── utils.py
-│
-├── auth/
-│   │
-│   ├── __init__.py
-│   ├── urls.py
-│   ├── views.py
-│   ├── serializers.py
-│   ├── services.py
-│   ├── jwt_service.py
-│   ├── password_service.py
-│   ├── middleware.py
-│   ├── exceptions.py
-│   └── tests.py
-│
-├── users/
-│   │
-│   ├── __init__.py
-│   ├── apps.py
-│   ├── admin.py
-│   ├── urls.py
-│   ├── views.py
-│   ├── serializers.py
-│   ├── services.py
-│   ├── repositories.py
-│   ├── models.py
-│   ├── tests.py
-│   │
-│   └── migrations/
-│       │
-│       ├── __init__.py
-│       └── 0001_initial.py
-│
-├── permissions/
-│   │
-│   ├── __init__.py
-│   ├── apps.py
-│   ├── admin.py
-│   ├── urls.py
-│   ├── views.py
-│   ├── serializers.py
-│   ├── services.py
-│   ├── repositories.py
-│   ├── models.py
-│   ├── tests.py
-│   │
-│   └── migrations/
-│       │
-│       ├── __init__.py
-│       └── 0001_initial.py
-│
-├── business/
-│   │
-│   ├── __init__.py
-│   ├── urls.py
-│   ├── views.py
-│   ├── services.py
-│   ├── serializers.py
-│   └── tests.py
-│
-├── docs/
-│   │
-│   ├── architecture.md
-│   ├── auth_flow.md
-│   ├── permission_system.md
-│   └── api_examples.md
-│
-└── scripts/
-    │
-    ├── seed_roles.py
-    ├── seed_permissions.py
-    └── create_admin.py
+## Система разграничения прав доступа (RBAC)
+
+Доступ к ресурсам в приложении реализован через гибкую систему правил в БД, которая состоит из четырех основных сущностей:
+
+1. **User (Пользователь)**: Имеет прямую ссылку на одну из ролей (`ForeignKey` к модели `Role`).
+2. **Role (Роль)**: Группирует пользователей (например: `Admin`, `Manager`, `User`).
+3. **BusinessElement (Ресурс)**: Объект системы, к которому ограничивается доступ (например: `Goods`, `Orders`, `Reports`).
+4. **AccessRoleRule (Правило)**: Центральный узел системы. Связывает **Роль** и **Ресурс** набором разрешений.
+
+---
+
+### Матрица разрешений
+
+В таблице `AccessRoleRule` для каждой связки **Роль-Ресурс** определены следующие Boolean-поля:
+
+*   **Read**: `read_permission` (свои), `read_all_permission` (все в системе).
+*   **Create**: `create_permission` (право на создание новых объектов).
+*   **Update**: `update_permission` (свои), `update_all_permission` (любые в системе).
+*   **Delete**: `delete_permission` (свои), `delete_all_permission` (полное удаление).
+
+---
+
+### Логика проверки (Workflow)
+
+Процесс авторизации запроса проходит через следующие этапы:
+
+1.  **Middleware**: Извлекает JWT-токен из заголовка `Authorization`, декодирует его, находит пользователя в БД и определяет его активную **Role**.
+2.  **PermissionService**: При попытке совершить действие запрашивает запись из таблицы `AccessRoleRule`, где `role_id` равен роли пользователя, а `element_id` соответствует запрашиваемому ресурсу.
+3.  **Обработка результата**:
+    *   Если запись не найдена — доступ запрещен (**403 Forbidden**).
+    *   Если запись найдена, сервис проверяет значение конкретного поля (например, `delete_permission`).
+    *   Если поле `True` — действие разрешено (**200 OK**).
+    *   Если поле `False` — доступ запрещен (**403 Forbidden**).
+
+---
+
+### Особенности реализации
+Система спроектирована таким образом, что администратор может изменять права доступа для любой роли в режиме реального времени через базу данных или панель управления, не прибегая к изменению программного кода.

@@ -1,9 +1,13 @@
 import os
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
+
+SECRET_KEY = os.getenv('SECRET_KEY', 'fallback-secret')
+DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-SECRET_KEY = 'secret-key-for-dev'
-DEBUG = True
 ALLOWED_HOSTS = ['*']
 
 INSTALLED_APPS = [
